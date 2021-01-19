@@ -19,6 +19,8 @@ Every URI augmenting we perform from now on can be defined by means of appending
 1. If the URI has no fragment portion, the appended identifier is prefixed with `#` and appended to the URI. `<xml:name/>` will become `http://www.w3.org/XML/1998/namespace#name`.
 2. If there is a fragment already (even empty), the identifier is prefixed with `/` instead. Identifier `attr` under `xml:name` will become `http://www.w3.org/XML/1998/namespace#name/attr`.
 
+The slash `/` character is considered reserved in the fragment and must be encoded to `%2F` if part of a component.
+
 Now we can define the respective mappings of XML names to URIs.
 
 ### Local namespace
