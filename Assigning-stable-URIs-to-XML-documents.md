@@ -14,11 +14,11 @@ A less-standardized option is to use the `nodeID:` scheme. These URIs are someti
 
 The [`tag:` scheme](https://tools.ietf.org/html/rfc4151) is a standardized method of assigning identifiers (called tags here) to various entities, containing the authority and date. The purpose of the authority is to ensure that no collisions occur for its own tags, and the date is necessary to trace the creation of the tag and identify the actual owner of the authority at that time. An e-mail address or domain name is commonly used as the authority, and the date can be specified only as a year or a year and month, granted the authority had control of its identifier at the beginning of the specified time period.
 
-The authority-specific portion of the tag URI must be internally unique; a requirement that is to be maintained by the authority. UUIDs are not usually mandatory, but they can be used as well. For example, [uuid.is4.site](https://uuid.is4.site/) serves as the public authority for UUID-based tags, as long as they are properly used. Example: `tag:uuid.is4.site,2021:995ef1a3-65ce-4e5e-8df9-4e1a60baa85d`.
+The authority-specific portion of the tag URI must be internally unique; a requirement that is to be maintained by the authority. UUIDs are not usually mandatory, but they can be used as well. As an example, [uuid.is4.site](https://uuid.is4.site/) serves as the public authority for UUID-based tags, as long as they are properly used. Example: `tag:uuid.is4.site,2021:995ef1a3-65ce-4e5e-8df9-4e1a60baa85d`.
 
 ## Content-based
 
-These methods identify the XML document based on its content, and in some cases, also metadata. It is recommended to normalize the content before it is used in these methods, since there is an infinite number of XML documents that may have equivalent content. Non-significant whitespace should be removed, attributes on elements should be ordered by their name, character entities should be either resolved or produced and so on.
+These methods identify the XML document based on its content, and in some cases, also metadata. It is recommended to normalize the content before it is used in these methods, since there is an infinite number of XML documents that may have equivalent content. Non-significant whitespace should be removed, attributes on elements should be ordered by their name, character entities should be either resolved or produced, standard namespace names should be assigned and so on. Note that there are different levels of normalization which sacrifice various areas of information. Entity names may or may not be significant, namespace prefixes may or may not matter (to a DTD) etc.
 
 ### Hashes
 
