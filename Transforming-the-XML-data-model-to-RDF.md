@@ -1,6 +1,6 @@
 ## Rationale
 
-XML documents, like any structured data, can be serialized into RDF using a specialized vocabulary, like this:
+XML documents, like any structured data, can be serialized into RDF using a specialized vocabulary, like this (note that this is just an example; for a reference to a more standardized schema, please see this [W3C note](https://www.w3.org/TR/xml-infoset-rdfs/)):
 
 ```turtle
 <doc> a xml:Document ;
