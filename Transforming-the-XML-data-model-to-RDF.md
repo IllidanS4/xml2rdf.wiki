@@ -44,7 +44,7 @@ For RDF content, these standard prefixes will be used:
 For XML content, these namespaces will be used:
 ```xml
 xml="http://www.w3.org/XML/1998/namespace"
-xmlns="https://www.w3.org/2000/xmlns/"
+xmlns="http://www.w3.org/2000/xmlns/"
 xs="http://www.w3.org/2001/XMLSchema"
 xsi="http://www.w3.org/2001/XMLSchema-instance"
 xlink="http://www.w3.org/1999/xlink"
