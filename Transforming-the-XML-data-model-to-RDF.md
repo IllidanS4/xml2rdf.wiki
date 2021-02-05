@@ -91,7 +91,7 @@ Processing instructions have the same handling as comments, except that the valu
 
 The reasoning behind the analogue to comments is that while normal XML comments are meant as hints or instructions for humans about the nature of the data, processing instructions are the same to XML processors. Every processing instruction's target must have a notation (otherwise it would not be possible to parse it, by definition) which constitutes the datatype of the text.
 
-If the proper URI of the target cannot be resolved, it is considered to be a notation reference in the local namespace of the document. For example, `<?target text?>` in a document at `http://example.org/doc.xml` would be converted to a comment of `"text"^^<http://example.org/doc.xml##local/?target>`.
+If the proper URI of the target cannot be resolved, it is considered to be a notation reference in the local namespace of the document. For example, `<?target text?>` in a document at `http://example.org/doc.xml` would be converted to a comment of `"text"^^<http://example.org/doc.xml#%23local/?target>`.
 
 #### Character data nodes
 
