@@ -57,7 +57,7 @@ This is described in more detail [here](Assigning-URIs-to-XML-names). XML names 
 
 Even though numerous RDF resources are produced during the mapping, they are highly hierarchical and mostly correspond to only one actually retrievable resource, as the rest of the hierarchy is specified by the fragment or its components. This relation is described by `rdfs:isDefinedBy`.
 
-Most XML implementations assume there is a base URI defined for the XML document when it is loaded, but sometimes it is not possible or wanted to preserve the URI in the result. The various methods for generating or computing a new URI a document are presented [here](Assigning-stable-URIs-to-XML-documents). It is not recommended to create blank nodes instead of URI nodes, as they lose most of the interlinking capabilities.
+Most XML implementations assume there is a base URI defined for the XML document when it is loaded, but sometimes it is not possible or wanted to preserve the URI in the result. The various methods for generating or computing a new URI for a document are presented [here](Assigning-stable-URIs-to-XML-documents). It is not recommended to create blank nodes instead of URI nodes, as they lose most of the interlinking capabilities.
 
 ### Mapping hierarchy
 
@@ -87,7 +87,7 @@ A comment node is turned into a blank node with `rdf:value` of `rdf:nil` and `rd
 
 #### Processing instructions
 
-Processing instructions have the same handling as comments, except that the value of `rdfs:comment` is a literal with a datatype based on the target of the processing instruction. The URI node specifying the datatype should have `rdfs:label` with the value of the target, typed as `xsd:NCName`. For example, a processing instruction written in JavaScript might be mapped to a datatype `urn:publicid:text%2Fjavascript`.
+Processing instructions have the same handling as comments, except that the value of `rdfs:comment` is a literal with a datatype based on the target of the processing instruction. The URI node specifying the datatype should have `rdfs:label` with the value of the target, typed as `xsd:NCName`. For example, a processing instruction written in JavaScript might be mapped to a datatype identified as `urn:publicid:text%2Fjavascript` or `urn:mime:text/javascript`.
 
 The reasoning behind the analogue to comments is that while normal XML comments are meant as hints or instructions for humans about the nature of the data, processing instructions are the same to XML processors. Every processing instruction's target must have a notation (otherwise it would not be possible to parse it, by definition) which constitutes the datatype of the text.
 
@@ -135,6 +135,32 @@ All attributes on the element are converted to triples about the element, with p
 
 * If the attribute is `xsi:nil`, it can influence how empty elements are transformed. With `xsi:nil="true"`, an element with no content but with an end tag can have a value of `rdf:nil` instead of an empty string. With `xsi:nil="false"`, an empty element with no end tag can have a value of empty string instead of `rdf:nil`.
 
-* The `xmlns` attribute and attributes in the `xmlns` namespace, as well as other attributes that affect processing do not have to be transformed into RDF.
+* The `xmlns` attribute and attributes in the `xmlns` namespace, as well as other attributes that affect processing, do not have to be transformed into RDF.
 
 Multiple triples differing only in the object can be generated for the same attribute. These are understood as alternatives for RDF processors to choose the one that they can handle the best.
+
+## Reverse mapping
+
+The result of the specified direct mapping of XML to RDF can be, as an RDF graph, converted back to a document equivalent to its original source. Usually, the semantics of the document is preserved, but there might be differences in the form, caused by the configuration of the conversion or further processing. Some hints may be required to construct the document in its original form:
+
+* Types of elements and attributes must store enough information to reconstruct the original (qualified) name. For this, `rdfs:label` with a value of datatype `xsd:NCName` is located. If a resource is linked to the type via `rdfs:isDefinedBy`, it is considered its namespace, unless it is the local namespace of the document containing the element (attributes cannot be defined by the local namespace), or it is the attribute namespace of the element containing the attribute.
+
+* Processing instructions, specified as datatypes of comments, must have a `rdfs:label` with a value of datatype `xsd:NCName`, like for elements and attributes. Without it, the value will be treated as a normal XML comment.
+
+* Empty XML elements using the short syntax (`<elem/>`) are in most cases considered equivalent to their full syntax, however some XML processors may want to preserve this information. The difference is informally encoded as either `rdf:nil` (analogous to "no content") or `""` (forcing the XML writer to write the content) as `rdf:value` of the element.
+
+* Some attributes specifying metadata or context-dependent information about an element may be removed or modified in the output. Attributes in the `xml`, `xmlns` or `xsi` namespaces, attributes referring to identifiers, entities, notations, or using qualified names may thus be reconstructed in a way that differs from their original form.
+
+* By default, insignificant whitespace is stripped unless `xml:space="preserve"` is used. Parsers that have different default handling of whitespace will thus see a difference in the result.
+
+* Internal DTD subset and thus information about custom elements, attributes, entities and notations may not be preserved, or may be reconstructed in a different form.
+
+### RDF-enriched documents
+
+When the resulting RDF graph is modified to contain something that cannot be the output of a normal conversion from XML, it is possible to infer enough details so that a round-trip conversion can at least link to the used nodes, if not describe them fully. Facilities like DTD external entities and notations can be used to encode URI nodes and datatypes, and XML technologies like XInclude can be used in contexts where DTD is not usable.
+
+### Reasoning
+
+In the rules above, specific entailment regimes can be used together to infer implicit (non-materialized) triples from a graph. Thus testing if a node is in a specific class could actually mean looking for all triples that have a predicate that is a subproperty of `rdf:type` and an object that is a subclass of the target class (plus subproperties of `rdfs:subPropertyOf` and `rdfs:subClassOf` themselves). An inferred triple doesn't have a smaller priority in general, but individual lookups could take priorities into account when choosing an object that describes the entity in the best way.
+
+If a reasoning scheme supports individuals described by multiple nodes (such as via `http://www.w3.org/2002/07/owl#sameAs`) use of such a node in a triple implies triples that use all nodes "same as" the original one in the specific position. Sometimes a URI node is required, in which case one that is most applicable can be chosen to represent the individual.
