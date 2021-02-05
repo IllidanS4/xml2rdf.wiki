@@ -16,16 +16,16 @@ First, we will impose a difference between `URI` and `URI#`, with an empty but e
 
 Every URI augmenting we perform from now on can be defined by means of appending a fragment to a URI, or a string to the fragment. The rules are as follows:
 
-1. If the URI has no fragment portion, the appended identifier is prefixed with `#` and appended to the URI. `<xml:name/>` will become `http://www.w3.org/XML/1998/namespace#name`.
+1. If the URI has no fragment portion, the appended identifier is prefixed with `#` and appended to the URI. The type of `<xml:name/>` will become `http://www.w3.org/XML/1998/namespace#name`.
 2. If there is a fragment already (even empty), the identifier is prefixed with `/` instead. Identifier `attr` under `xml:name` will become `http://www.w3.org/XML/1998/namespace#name/attr`.
 
-The slash character (`/`) is considered reserved in the fragment and must be encoded to `%2F` if part of a component.
+The slash character (`/`) is considered reserved in the fragment and must be encoded to `%2F` if part of a component. Other characters that cannot be used in a fragment (such as `#` itself) must be encoded as well.
 
 Now we can define the respective mappings of XML names to URIs.
 
 ### Local namespace
 
-The local namespace of an element living at a particular URI will be the composition of the URI and the string `#local`. The local namespace of a document at `http://example.org/file.xml` will thus become `http://example.org/file.xml##local` (notice the double hash). This is inspired by XML Schema, where `##local` denotes the local namespace in some contexts.
+The local namespace of an element living at a particular URI will be the composition of the URI and the string `#local`. The local namespace of a document at `http://example.org/file.xml` will thus become `http://example.org/file.xml#%23local` (notice the double hash). This is inspired by XML Schema, where `##local` denotes the local namespace in some contexts.
 
 ### Elements
 
